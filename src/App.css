@@ -1,0 +1,258 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --navy: #1a2547;
+  --navy-mid: #243060;
+  --navy-light: #f0f4ff;
+  --accent: #3464ba;
+  --accent-hover: #2a52a0;
+  --green: #1e8c4e;
+  --text: #1a1a2e;
+  --text-light: #5a607a;
+  --border: #d0d8f0;
+  --bg: #f4f6fb;
+  --white: #ffffff;
+  --error: #cc2200;
+  --radius: 8px;
+  --shadow: 0 2px 12px rgba(26, 37, 71, 0.09);
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* ── Header ─────────────────────────────────────────────────────────────── */
+.app-header {
+  background: var(--navy);
+  color: var(--white);
+  text-align: center;
+  padding: 28px 24px 24px;
+}
+.header-brand {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.header-subtitle {
+  margin-top: 6px;
+  font-size: 0.95rem;
+  opacity: 0.75;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* ── Layout ─────────────────────────────────────────────────────────────── */
+.app-main {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 28px 16px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.card {
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+/* ── Lookup card ─────────────────────────────────────────────────────────── */
+.lookup-card {
+  padding: 24px 28px;
+}
+.lookup-card h2 {
+  font-size: 1.1rem;
+  color: var(--navy);
+  margin-bottom: 6px;
+}
+.hint {
+  font-size: 0.875rem;
+  color: var(--text-light);
+  margin-bottom: 16px;
+}
+.lookup-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.ccn-input {
+  flex: 1;
+  min-width: 180px;
+  padding: 10px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 1rem;
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.2s;
+}
+.ccn-input:focus { border-color: var(--accent); }
+.error-msg {
+  margin-top: 12px;
+  color: var(--error);
+  font-size: 0.875rem;
+  background: #fff0ee;
+  border-left: 3px solid var(--error);
+  padding: 8px 12px;
+  border-radius: 4px;
+}
+
+/* ── Buttons ─────────────────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 22px;
+  border: none;
+  border-radius: var(--radius);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.18s, opacity 0.18s;
+  white-space: nowrap;
+}
+.btn:disabled { opacity: 0.6; cursor: not-allowed; }
+.btn-primary { background: var(--accent); color: var(--white); }
+.btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
+.btn-secondary { background: var(--navy); color: var(--white); }
+.btn-secondary:hover:not(:disabled) { background: var(--navy-mid); }
+
+/* ── Section header bar ──────────────────────────────────────────────────── */
+.section-header-bar {
+  background: var(--navy);
+  color: var(--white);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  padding: 8px 18px;
+}
+
+/* ── Field rows ──────────────────────────────────────────────────────────── */
+.field-row {
+  display: flex;
+  align-items: baseline;
+  border-bottom: 1px solid var(--border);
+  min-height: 38px;
+}
+.field-row:last-of-type { border-bottom: none; }
+.field-label {
+  width: 46%;
+  flex-shrink: 0;
+  padding: 9px 14px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--navy);
+  background: var(--navy-light);
+  border-right: 1px solid var(--border);
+}
+.field-value {
+  flex: 1;
+  padding: 9px 14px;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+/* ── Subsection label ────────────────────────────────────────────────────── */
+.subsection-label {
+  background: #e8edf8;
+  color: var(--navy-mid);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 5px 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.loading-pill {
+  background: var(--accent);
+  color: white;
+  border-radius: 20px;
+  padding: 1px 8px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  animation: pulse 1.2s infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.5} }
+
+/* ── Star display ────────────────────────────────────────────────────────── */
+.star { font-size: 1.05rem; }
+.star.filled { color: #e9a000; }
+.star.empty  { color: #d0d8e8; }
+.star-num    { font-size: 0.8rem; color: var(--text-light); margin-left: 2px; }
+
+/* ── Medicare link ───────────────────────────────────────────────────────── */
+.medicare-link-row {
+  padding: 10px 14px;
+  font-size: 0.8rem;
+  color: var(--text-light);
+  border-top: 1px solid var(--border);
+  background: #f8f9fe;
+}
+.medicare-link-row a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+}
+.medicare-link-row a:hover { text-decoration: underline; }
+
+/* ── Manual inputs form ──────────────────────────────────────────────────── */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 24px;
+  padding: 20px 24px;
+}
+.form-group { display: flex; flex-direction: column; gap: 5px; }
+.form-group.full-width { grid-column: 1 / -1; }
+.form-group label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--navy);
+}
+.form-group .opt { font-weight: 400; color: var(--text-light); }
+.form-group input,
+.form-group select {
+  padding: 9px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.9rem;
+  color: var(--text);
+  background: var(--white);
+  outline: none;
+  transition: border-color 0.2s;
+}
+.form-group input:focus,
+.form-group select:focus { border-color: var(--accent); }
+.form-group small { font-size: 0.75rem; color: var(--text-light); }
+
+/* ── Export card ─────────────────────────────────────────────────────────── */
+.export-card { }
+.export-row {
+  display: flex;
+  gap: 12px;
+  padding: 18px 24px;
+  flex-wrap: wrap;
+}
+.btn-export { padding: 12px 28px; font-size: 1rem; }
+
+/* ── Footer ─────────────────────────────────────────────────────────────── */
+.app-footer {
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--text-light);
+  padding: 16px;
+  border-top: 1px solid var(--border);
+  background: var(--white);
+}
+
+/* ── Responsive ──────────────────────────────────────────────────────────── */
+@media (max-width: 600px) {
+  .form-grid { grid-template-columns: 1fr; }
+  .field-label { width: 52%; }
+}
