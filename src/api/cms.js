@@ -1,4 +1,5 @@
-const CMS_BASE = 'https://data.cms.gov/provider-data/api/1'
+// Proxied through Vite in dev and Vercel rewrites in production — avoids CORS
+const CMS_BASE = '/api/cms'
 
 // Verified CMS Provider Data Catalog dataset IDs for nursing homes
 const DS_PROVIDER_INFO   = '4pq5-n9py'   // NH Provider Information

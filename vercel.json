@@ -1,7 +1,8 @@
 {
-  "functions": {
-    "api/*.js": {
-      "runtime": "nodejs18.x"
+  "rewrites": [
+    {
+      "source": "/api/cms/:path*",
+      "destination": "https://data.cms.gov/provider-data/api/1/:path*"
     }
-  }
+  ]
 }
